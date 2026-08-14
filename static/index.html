@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Langfuse Annotation Queue Viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-title">
+    <span class="dot"></span>
+    <h1>Annotation Queue Viewer</h1>
+  </div>
+  <div class="topbar-controls">
+    <select id="projectSelect"><option value="">Loading projects…</option></select>
+    <div class="mode-toggle" id="modeToggle">
+      <button id="modeQueueBtn" class="mode-btn active" type="button">Queues</button>
+      <button id="modeSessionBtn" class="mode-btn" type="button">Sessions</button>
+    </div>
+    <select id="queueSelect"><option value="">Select a queue…</option></select>
+    <select id="statusFilter">
+      <option value="">All statuses</option>
+      <option value="PENDING" selected>Pending</option>
+      <option value="COMPLETED">Completed</option>
+    </select>
+    <input id="searchBox" type="text" placeholder="Search this page… (Enter = search all pages by member)">
+    <input id="domainFilterBox" type="text" class="hidden" placeholder="Filter by domain… (Enter = scan all sessions)">
+    <button id="refreshBtn" title="Reload">⟳</button>
+    <button id="shortcutsBtn" title="Keyboard shortcuts">⌨</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel items-panel">
+    <div class="panel-header">
+      <span id="itemCount">0 items</span>
+      <div class="pager">
+        <button id="prevPageBtn" title="Previous page (page up)">‹</button>
+        <span id="pageLabel">page 1</span>
+        <button id="nextPageBtn" title="Next page (page down)">›</button>
+        <button id="clearMemberViewBtn" class="hidden" title="Back to normal pagination">Clear</button>
+      </div>
+    </div>
+    <div id="itemsList" class="items-list">
+      <div class="empty-state">Select a project and queue to load items.</div>
+    </div>
+  </section>
+
+  <section class="panel detail-panel">
+    <div id="detailEmpty" class="empty-state">Select an item on the left to view its trace.<br><br>Tip: press <kbd>⌨</kbd> above for keyboard shortcuts.</div>
+
+    <div id="detailContent" class="hidden detail-flex">
+      <div class="detail-header">
+        <div class="detail-header-left">
+          <button id="prevItemBtn" class="nav-btn" title="Previous item (↑ / k)">↑</button>
+          <button id="nextItemBtn" class="nav-btn" title="Next item (↓ / j)">↓</button>
+        </div>
+        <div class="detail-header-details" id="headerDetails"></div>
+        <span id="itemStatusBadge" class="badge">—</span>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-center">
+          <div id="mainContentBlock"></div>
+          <h3 class="section-title" id="conversationTitle">Conversation</h3>
+          <div id="turnDomainFilterBar" class="turn-domain-filter hidden"></div>
+          <div id="contextBlock"></div>
+        </div>
+
+        <div class="detail-right">
+          <div class="detail-right-scroll">
+            <div class="badge-row" id="autoBadges"></div>
+
+            <h3 class="section-title" id="scoresTitle">Existing scores</h3>
+            <div id="existingScores" class="scores-list"></div>
+
+            <details class="raw-json">
+              <summary>Raw trace JSON</summary>
+              <pre id="rawJson"></pre>
+            </details>
+          </div>
+
+          <div class="annotation-footer" id="scoreForm"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<div id="shortcutsModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Keyboard shortcuts</h3>
+    <div class="shortcut-row"><kbd>↓</kbd> / <kbd>j</kbd><span>Next item</span></div>
+    <div class="shortcut-row"><kbd>↑</kbd> / <kbd>k</kbd><span>Previous item</span></div>
+    <div class="shortcut-row"><kbd>1</kbd>–<kbd>9</kbd><span>Pick annotation value (when a metric is selected)</span></div>
+    <div class="shortcut-row"><kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd><span>Submit annotation</span></div>
+    <div class="shortcut-row"><kbd>Esc</kbd><span>Close this dialog</span></div>
+    <button id="closeShortcuts" class="submit-btn">Got it</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "host": "https://langfuse.internal.yourcompany.com",
+  "projects": [
+    {
+      "name": "My Project",
+      "publicKey": "pk-lf-your-key-here",
+      "secretKey": "sk-lf-your-key-here"
+    }
+  ]
+}
