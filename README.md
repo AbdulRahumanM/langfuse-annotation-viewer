@@ -4,6 +4,20 @@ A local tool for browsing and annotating Langfuse annotation queue items with a
 rich UI — conversation transcript view, metadata/status filters, and
 score/annotation write-back — against your **self-hosted** Langfuse instance.
 
+## Why this exists
+
+Built for a clinical team to review a conversational AI agent's production
+responses for quality — pending items get scored/annotated here, and that
+feeds a continuous-eval pipeline in Langfuse. It also works as a shared
+annotation queue that multiple product teams pull from for their own
+domain-specific review, rather than each team building separate tooling.
+
+This repo is the original local, single-user prototype (binds to
+`127.0.0.1` only — see Security notes below). The production version
+clinicians use at scale is a separately hosted internal deployment built
+from this same codebase, run through internal infra rather than as a local
+script.
+
 ## Why a local server, not a hosted/browser-only tool
 
 A browser-only page can't safely hold a Langfuse secret key — anything in
